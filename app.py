@@ -18,7 +18,7 @@ if not OPENAI_KEY or not GEMINI_KEY:
 
 client_openai = OpenAI(api_key=OPENAI_KEY)
 genai.configure(api_key=GEMINI_KEY)
-model_gemini = genai.GenerativeModel('gemini-1.5-flash')
+model_gemini = genai.GenerativeModel('gemini-2.5-flash-lite')
 
 # --- YARDIMCI FONKSİYONLAR ---
 def clean_text_for_lcd(text):
@@ -113,4 +113,5 @@ def process_audio():
 
 # Gunicorn kullanacağı için main bloğuna gerek yok ama yerel test için kalsın
 if __name__ == '__main__':
+
     app.run(host='0.0.0.0', port=5000)
